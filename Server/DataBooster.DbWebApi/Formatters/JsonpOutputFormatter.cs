@@ -57,19 +57,19 @@ namespace DataBooster.DbWebApi.Formatters
 			}
 
 			string jsonpState = queryStrings.GetQueryParameterValue(DbWebApiOptions.QueryStringContract.JsonpStateParameterName);
-			var body = context.HttpContext.Response.Body;
+			var script = new StringBuilder(callback).Append('(');
 
-			await body.WriteAsync(selectedEncoding.GetBytes(callback + "("));
-			await base.WriteResponseBodyAsync(context, selectedEncoding);
+			script.Append(JsonConvert.SerializeObject(context.Object, SerializerSettings));
 
 			if (!string.IsNullOrEmpty(jsonpState))
 			{
 				// Numbers and literals pass through as before; anything else becomes a JavaScript string literal.
-				string stateLiteral = LiteralPattern().IsMatch(jsonpState) ? jsonpState : JsonConvert.ToString(jsonpState);
-				await body.WriteAsync(selectedEncoding.GetBytes(", " + stateLiteral));
+				script.Append(", ").Append(LiteralPattern().IsMatch(jsonpState) ? jsonpState : JsonConvert.ToString(jsonpState));
 			}
 
-			await body.WriteAsync(selectedEncoding.GetBytes(");"));
+			script.Append(");");
+
+			await context.HttpContext.Response.WriteAsync(script.ToString(), selectedEncoding);
 		}
 	}
 }

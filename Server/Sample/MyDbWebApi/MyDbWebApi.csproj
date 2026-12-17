@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Sample DbWebApi server. Set DbProvider=Oracle to build against Oracle instead of SQL Server:
+       dotnet run -p:DbProvider=Oracle -->
+  <PropertyGroup>
+    <DbProvider Condition="'$(DbProvider)' == ''">SqlServer</DbProvider>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DbProvider)' == 'Oracle'">
+    <ProjectReference Include="../../DataBooster.DbWebApi/DataBooster.DbWebApi.Oracle.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DbProvider)' != 'Oracle'">
+    <ProjectReference Include="../../DataBooster.DbWebApi/DataBooster.DbWebApi.csproj" />
+  </ItemGroup>
+</Project>
