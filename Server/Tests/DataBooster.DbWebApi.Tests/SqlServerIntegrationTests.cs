@@ -114,6 +114,21 @@ namespace DataBooster.DbWebApi.Tests
 		}
 
 		[Fact]
+		public async Task Cors_lets_browsers_send_credentials_and_read_the_download_file_name()
+		{
+			_Db.SkipIfUnavailable();
+
+			var request = new HttpRequestMessage(HttpMethod.Get, "/DbWebApiTest.dbo.get_people/csv?FileName=people");
+			request.Headers.Add("Origin", "https://app.example");
+			var response = await Client.SendAsync(request);
+
+			Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
+			Assert.Equal("https://app.example", Assert.Single(response.Headers.GetValues("Access-Control-Allow-Origin")));
+			Assert.Equal("true", Assert.Single(response.Headers.GetValues("Access-Control-Allow-Credentials")));
+			Assert.Contains("Content-Disposition", Assert.Single(response.Headers.GetValues("Access-Control-Expose-Headers")));
+		}
+
+		[Fact]
 		public async Task Csv_streams_the_chosen_result_set_as_an_attachment()
 		{
 			_Db.SkipIfUnavailable();

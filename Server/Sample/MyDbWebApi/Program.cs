@@ -33,6 +33,9 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 
 	policy.AllowAnyHeader().AllowAnyMethod();
 
+	// Lets cross-origin JavaScript read the file name of CSV and xlsx downloads.
+	policy.WithExposedHeaders("Content-Disposition");
+
 	if (settings.CorsSupportsCredentials)
 		policy.AllowCredentials();
 	if (settings.CorsPreflightMaxAge > 0)

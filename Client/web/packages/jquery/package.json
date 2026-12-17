@@ -1,0 +1,36 @@
+{
+  "name": "dbwebapi-client-jquery",
+  "version": "2.0.0",
+  "description": "jQuery shim for DbWebApi: keeps $.postDb and $.getDb from the 1.x plugin working, on top of the fetch-based dbwebapi-client.",
+  "keywords": ["jquery", "dbwebapi", "stored-procedure", "sql-server", "oracle"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OvermindSolutions/DbWebApi.git",
+    "directory": "Client/web/packages/jquery"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": "./dist/dbwebapi-client.js",
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/dbwebapi-client.min.js",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node build-browser.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "dbwebapi-client": "^2.0.0",
+    "jquery": "^3.0.0 || ^4.0.0"
+  }
+}

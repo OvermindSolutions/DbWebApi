@@ -1,0 +1,25 @@
+{
+  "name": "dbwebapi-client-angular",
+  "version": "2.0.0",
+  "description": "Angular client for DbWebApi: call SQL Server and Oracle stored procedures over HTTP with HttpClient, Observables and httpResource.",
+  "keywords": ["angular", "dbwebapi", "stored-procedure", "sql-server", "oracle", "httpclient", "signals"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OvermindSolutions/DbWebApi.git",
+    "directory": "Client/web/packages/angular"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "dbwebapi-client": "^2.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "dependencies": {
+    "tslib": "^2.9.1"
+  }
+}
