@@ -207,6 +207,11 @@ namespace DataBooster.DbWebApi
 			get { return _CsvDateTimeConverter; }
 		}
 
+		/// <summary>
+		/// Whether <see cref="DbWebApiHttpErrorAttribute"/> writes exception details into error responses. Defaults to LocalOnly.
+		/// </summary>
+		public static IncludeErrorDetailPolicy IncludeErrorDetailPolicy { get; set; } = IncludeErrorDetailPolicy.LocalOnly;
+
 		private static Razor.RazorEncoding _DefaultRazorEncoding = Razor.RazorEncoding.Raw;
 		public static Razor.RazorEncoding DefaultRazorEncoding
 		{

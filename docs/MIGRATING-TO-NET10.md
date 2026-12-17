@@ -73,6 +73,7 @@ public IActionResult DynExecute(string sp, [FromBody(EmptyBodyBehavior = EmptyBo
 - **Form posts**: `application/x-www-form-urlencoded` and `multipart/form-data` bind flat name/value pairs; uploaded files become `byte[]` parameters. jQuery-style nested names (`a[b]=1`) are no longer expanded.
 - **BSON**: response only (`application/bson`); BSON request bodies are not read.
 - **XML .NET type schema** (`XmlTypeSchema=Net`) writes and reads scalar values only, from a fixed list of types. The old `NetDataContractSerializer` could create any type and was removed from .NET.
+- **Errors**: put `[DbWebApiHttpError]` on your controller (the sample does) to keep the Web API 2 error body (`Message`, `ExceptionMessage`, `ExceptionType`, `StackTrace`) that the .NET, PowerShell and Angular clients read. `DbWebApiOptions.IncludeErrorDetailPolicy` replaces `IncludeErrorDetailPolicy` and defaults to local requests only.
 - **Query strings** are cached per request; `WebApiExtensions.QueryStringCacheLifetime` is obsolete and ignored.
 - **CSV** still streams rows as they are read. CsvHelper is pinned to 33.x, the last version with the configuration API DbWebApi exposes (`DbWebApiOptions.CsvConfiguration`).
 - **Packaging**: `dotnet pack` replaces the NuGet.exe batch files. The command-line client is a .NET tool (`webapi-client`).

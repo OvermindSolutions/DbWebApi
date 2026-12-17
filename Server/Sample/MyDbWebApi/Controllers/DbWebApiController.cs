@@ -5,6 +5,7 @@ using DataBooster.DbWebApi;
 namespace MyDbWebApi.Controllers
 {
 	[DbWebApiAuthorize]
+	[DbWebApiHttpError]		// Error bodies in the ASP.NET Web API 2 shape that DbWebApi clients read.
 	public class DbWebApiController : ControllerBase
 	{
 		private readonly MyDbWebApiSettings _Settings;

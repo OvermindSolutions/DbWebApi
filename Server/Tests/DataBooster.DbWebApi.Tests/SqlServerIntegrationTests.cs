@@ -261,6 +261,12 @@ namespace DataBooster.DbWebApi.Tests
 
 			var response = await Client.GetAsync("/DbWebApiTest.dbo.no_such_procedure/json");
 			Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+
+			// Same error body as ASP.NET Web API 2, which the DbWebApi clients parse.
+			var error = JObject.Parse(await response.Content.ReadAsStringAsync());
+			Assert.Equal("An error has occurred.", (string)error["Message"]);
+			Assert.Contains("no_such_procedure", (string)error["ExceptionMessage"]);
+			Assert.False(string.IsNullOrEmpty((string)error["ExceptionType"]));
 		}
 	}
 }
