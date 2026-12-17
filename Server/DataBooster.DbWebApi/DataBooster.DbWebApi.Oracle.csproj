@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- DbWebApi for Oracle (ODP.NET Core managed driver), on ASP.NET Core. -->
+  <PropertyGroup>
+    <AssemblyName>DataBooster.DbWebApi</AssemblyName>
+    <RootNamespace>DataBooster.DbWebApi</RootNamespace>
+    <DefineConstants>$(DefineConstants);NO_SAMPLE;ORACLE;ODP_NET_MANAGED</DefineConstants>
+    <PackageId>DataBooster.DbWebApi.Oracle</PackageId>
+    <Version>2.0.0</Version>
+    <Description>DbWebApi: call Oracle PL/SQL package procedures over HTTP from ASP.NET Core, returning JSON, BSON, XML, CSV, Excel xlsx, JSONP or Razor-templated text.</Description>
+    <PackageTags>webapi;rest;aspnetcore;oracle;stored-procedure</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright 2015 Abel Cheng and other contributors</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="DataAccess/SqlServer/**" />
+    <None Include="DataAccess/SqlServer/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DbParallel.DataAccess/DbParallel.DataAccess.Oracle.csproj" />
+  </ItemGroup>
+  <Import Project="DataBooster.DbWebApi.Common.targets" />
+</Project>

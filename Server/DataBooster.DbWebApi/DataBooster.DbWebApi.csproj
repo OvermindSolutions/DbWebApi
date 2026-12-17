@@ -1,186 +1,22 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- DbWebApi for SQL Server, on ASP.NET Core. -->
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>8.0.30703</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{D31D5DAC-53D8-4F02-8F99-4624F7F80DBB}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>DataBooster.DbWebApi</RootNamespace>
     <AssemblyName>DataBooster.DbWebApi</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <SccProjectName>
-    </SccProjectName>
-    <SccLocalPath>
-    </SccLocalPath>
-    <SccAuxPath>
-    </SccAuxPath>
-    <SccProvider>
-    </SccProvider>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
-    <RestorePackages>true</RestorePackages>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\Net45\SqlServer\</OutputPath>
-    <IntermediateOutputPath>obj\Debug\Net45\SqlServer\</IntermediateOutputPath>
-    <DefineConstants>TRACE;DEBUG;NO_SAMPLE;WEB_API2</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Debug\Net45\SqlServer\DataBooster.DbWebApi.xml</DocumentationFile>
-    <Prefer32Bit>false</Prefer32Bit>
-    <NoWarn>1591</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\Net45\SqlServer\</OutputPath>
-    <IntermediateOutputPath>obj\Release\Net45\SqlServer\</IntermediateOutputPath>
-    <DefineConstants>TRACE;NO_SAMPLE;WEB_API2</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Release\Net45\SqlServer\DataBooster.DbWebApi.xml</DocumentationFile>
-    <Prefer32Bit>false</Prefer32Bit>
-    <NoWarn>1591</NoWarn>
-  </PropertyGroup>
-  <PropertyGroup>
-    <SignAssembly>true</SignAssembly>
-  </PropertyGroup>
-  <PropertyGroup>
-    <AssemblyOriginatorKeyFile>DataBooster.DbWebApi.SqlServer.Net45.snk</AssemblyOriginatorKeyFile>
+    <RootNamespace>DataBooster.DbWebApi</RootNamespace>
+    <DefineConstants>$(DefineConstants);NO_SAMPLE;SQL_SERVER</DefineConstants>
+    <PackageId>DataBooster.DbWebApi.SqlServer</PackageId>
+    <Version>2.0.0</Version>
+    <Description>DbWebApi: call SQL Server stored procedures over HTTP from ASP.NET Core, returning JSON, BSON, XML, CSV, Excel xlsx, JSONP or Razor-templated text.</Description>
+    <PackageTags>webapi;rest;aspnetcore;sql-server;stored-procedure</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright 2015 Abel Cheng and other contributors</Copyright>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ClosedXML, Version=0.93.1.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\ClosedXML.Signed.0.93.1\lib\net40\ClosedXML.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="CsvHelper, Version=12.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\CsvHelper.12.1.0\lib\net45\CsvHelper.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="DbParallel.DataAccess, Version=1.8.4.0, Culture=neutral, PublicKeyToken=91696a6f7ea17e8c, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\DataBooster.SqlServer.1.8.4\lib\net40-client\DbParallel.DataAccess.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="DocumentFormat.OpenXml, Version=2.7.2.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\DocumentFormat.OpenXml.2.7.2\lib\net40\DocumentFormat.OpenXml.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="ExcelNumberFormat, Version=1.0.3.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\ExcelNumberFormat.1.0.3\lib\net20\ExcelNumberFormat.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="FastMember.Signed, Version=1.3.0.0, Culture=neutral, PublicKeyToken=9e8f22703bef9a29, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\FastMember.Signed.1.3.0\lib\net45\FastMember.Signed.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="RazorEngine, Version=3.10.0.0, Culture=neutral, PublicKeyToken=9ee697374c7e744a, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\RazorEngine.3.10.0\lib\net45\RazorEngine.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Client.5.2.7\lib\net45\System.Net.Http.Formatting.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.ValueTuple, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\System.ValueTuple.4.4.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.Http, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Core.5.2.7\lib\net45\System.Web.Http.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Microsoft.AspNet.Razor.3.0.0\lib\net45\System.Web.Razor.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="WindowsBase" />
+    <Compile Remove="DataAccess/Oracle.Managed/**" />
+    <None Include="DataAccess/Oracle.Managed/**" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DataAccess\SqlServer\ConfigHelper.sample.cs" />
-    <Compile Include="DataAccess\SqlServer\DalCenter.partial.sample.cs" />
-    <Compile Include="DataAccess\SqlServer\DalCenter.sample.cs" />
-    <Compile Include="DataAccess\SqlServer\DbPackage.sample.cs" />
-    <Compile Include="DataAccess\SqlServer\MyBizMain.sample.cs" />
-    <Compile Include="DerivedParametersCache\WebApiExtensions.partial.cs" />
-    <Compile Include="Csv\CsvDateTimeConverter.cs" />
-    <Compile Include="Csv\CsvExporter.cs" />
-    <Compile Include="Csv\CsvFormatPlug.cs" />
-    <Compile Include="DataAccess\ConfigHelper.partial.cs" />
-    <Compile Include="DataAccess\DalCenter.partial.cs" />
-    <Compile Include="DbWebApiOptions.cs" />
-    <Compile Include="DeunderscorePropertyNamesContractResolver.cs" />
-    <Compile Include="Excel\XlsxFormatPlug.cs" />
-    <Compile Include="Form\MultipartFormDataMediaTypeFormatter.cs" />
-    <Compile Include="Form\MultipartFormDataMemoryStreamProvider.cs" />
-    <Compile Include="IDbWebApiAuthorization.cs" />
-    <Compile Include="IFormatPlug.cs" />
-    <Compile Include="InputParameters.cs" />
-    <Compile Include="MediaTypeConstants.cs" />
-    <Compile Include="ParameterConvert.cs" />
-    <Compile Include="Jsonp\JsonpMediaTypeFormatter.cs" />
-    <Compile Include="Jsonp\JsonpQueryStringMapping.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="PseudoContentNegotiator.cs" />
-    <Compile Include="PseudoMediaTypeFormatter.cs" />
-    <Compile Include="Razor\RazorContext.cs" />
-    <Compile Include="Razor\RazorMediaTypeFormatter.cs" />
-    <Compile Include="Razor\SerializableResponseData.cs" />
-    <Compile Include="TypeHelper.cs" />
-    <Compile Include="WebApiExtensions.cs" />
-    <Compile Include="WebApiExtensions.parameters.cs" />
-    <Compile Include="WebApiExtensions.register.cs" />
-    <Compile Include="Form\WebFormUrlEncodedMediaTypeFormatter.cs" />
+    <ProjectReference Include="../DbParallel.DataAccess/DbParallel.DataAccess.SqlServer.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="DataBooster.DbWebApi.SqlServer.Net45.snk" />
-    <None Include="DbWebApi.cd" />
-    <None Include="packages.DataBooster.DbWebApi.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="DerivedParametersCache\SqlScripts\Oracle\DBWEBAPI-DETECT_DDL_CHANGES.pck" />
-  </ItemGroup>
-  <ItemGroup />
-  <ItemGroup>
-    <None Include="DerivedParametersCache\SqlScripts\SqlServer\DBWEBAPI_DETECT_DDL_CHANGES.sql" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
-  </Target>
-  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
+  <Import Project="DataBooster.DbWebApi.Common.targets" />
 </Project>

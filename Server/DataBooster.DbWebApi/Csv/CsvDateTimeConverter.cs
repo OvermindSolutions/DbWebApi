@@ -1,8 +1,9 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
 using System;
+using System.Globalization;
 using CsvHelper;
 using CsvHelper.Configuration;
 using CsvHelper.TypeConversion;
@@ -68,36 +69,19 @@ namespace DataBooster.DbWebApi.Csv
 			}
 		}
 
-#if WEB_API2	// .NETFramework 4.5 (After CsvHelper 2.16.3) - https://joshclose.github.io/CsvHelper/change-log
-
 		/// <param name="value">The object to convert to a string.</param>
 		/// <param name="row">The <see cref="T:CsvHelper.IWriterRow"/> for the current record.</param>
 		/// <param name="memberMapData">The <see cref="T:CsvHelper.Configuration.MemberMapData"/> for the member being written.</param>
 		/// <returns>The string representation of the object.</returns>
 		public override string ConvertToString(object value, IWriterRow row, MemberMapData memberMapData)
 		{
-			var format = memberMapData.TypeConverterOptions.Formats;
+			var format = memberMapData?.TypeConverterOptions?.Formats;
 
-			if (value is DateTime && (format == null || format.Length == 0 || string.IsNullOrEmpty(format[0])))
-				return ConvertDateToString((DateTime)value);
+			if (value is DateTime dateTime && (format == null || format.Length == 0 || string.IsNullOrEmpty(format[0])))
+				return ConvertDateToString(dateTime);
 			else
 				return base.ConvertToString(value, row, memberMapData);
 		}
-
-#else			// .NETFramework 4.0 (Until CsvHelper 2.16.3)
-
-		/// <param name="options">The options to use when converting.</param>
-		/// <param name="value">The object to convert to a string.</param>
-		/// <returns>The string representation of the object.</returns>
-		public override string ConvertToString(TypeConverterOptions options, object value)
-		{
-			if (value is DateTime && string.IsNullOrEmpty(options.Format))
-				return ConvertDateToString((DateTime)value);
-			else
-				return base.ConvertToString(options, value);
-		}
-
-#endif
 
 		private string ConvertDateToString(DateTime value)
 		{
@@ -108,7 +92,7 @@ namespace DataBooster.DbWebApi.Csv
 			else
 				fmt = _Format_DateTimeFractionalSecond;
 
-			return value.ToString(fmt);
+			return value.ToString(fmt, CultureInfo.InvariantCulture);
 		}
 	}
 }

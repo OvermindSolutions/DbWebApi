@@ -1,16 +1,14 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
 using System;
 using System.Collections.Generic;
 using DbParallel.DataAccess;
-using RazorEngine;
-using RazorEngine.Templating;
 
 namespace DataBooster.DbWebApi.Razor
 {
-	sealed class RazorContext
+	public sealed class RazorContext
 	{
 		private readonly SerializableResponseData _Model;
 		public SerializableResponseData Model { get { return _Model; } }
@@ -18,8 +16,11 @@ namespace DataBooster.DbWebApi.Razor
 		private string _RazorTemplate;
 		public string RazorTemplate { get { return _RazorTemplate; } }
 
-		private readonly Encoding _RazorEncoding;
-		private readonly Language _RazorLanguage;
+		private readonly RazorEncoding _RazorEncoding;
+		public RazorEncoding RazorEncoding { get { return _RazorEncoding; } }
+
+		private readonly RazorLanguage _RazorLanguage;
+		public RazorLanguage RazorLanguage { get { return _RazorLanguage; } }
 
 		public RazorContext(StoredProcedureResponse spResponse, IDictionary<string, object> razorParameters)
 		{
@@ -84,11 +85,6 @@ namespace DataBooster.DbWebApi.Razor
 				return obj as string;
 			else
 				return null;
-		}
-
-		public IsolatedRazorEngineService.IConfigCreator GetConfigCreator()
-		{
-			return new IsolatedRazorEngineService.LanguageEncodingConfigCreator(_RazorLanguage, _RazorEncoding);
 		}
 	}
 }

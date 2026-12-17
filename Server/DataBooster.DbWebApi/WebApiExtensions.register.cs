@@ -1,122 +1,127 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
 using System;
 using System.Linq;
-using System.Web.Http;
-using System.Net.Http.Headers;
-using System.Net.Http.Formatting;
+using System.Buffers;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Formatters;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using Newtonsoft.Json.Serialization;
 using DataBooster.DbWebApi.Csv;
 using DataBooster.DbWebApi.Excel;
-using DataBooster.DbWebApi.Jsonp;
-using DataBooster.DbWebApi.Razor;
-using DataBooster.DbWebApi.Form;
+using DataBooster.DbWebApi.Formatters;
 
 namespace DataBooster.DbWebApi
 {
+	/// <summary>
+	/// Choose which response and request formats DbWebApi adds to MVC.
+	/// </summary>
+	public class DbWebApiFormatOptions
+	{
+		public bool SupportRazor { get; set; } = true;
+		public bool SupportJsonp { get; set; } = true;
+		public bool SupportXlsx { get; set; } = true;
+		public bool SupportCsv { get; set; } = true;
+		public bool SupportBson { get; set; } = true;
+		public bool SupportXml { get; set; } = true;
+		public bool SupportFormUrlEncoded { get; set; } = true;
+		public bool SupportMultipartForm { get; set; } = true;
+	}
+
 	public static partial class WebApiExtensions
 	{
-		private const string _RegisteredPropertyKey = "[DataBooster.DbWebApi]:Registered";
-		private static PseudoMediaTypeFormatter _PseudoFormatter;
-
 		#region Registration
-		public static void RegisterDbWebApi(this HttpConfiguration config, bool supportRazor = true, bool supportJsonp = true, bool supportXlsx = true, bool supportCsv = true, bool supportBson = true, bool supportFormUrlEncoded = true, bool supportMultipartForm = true)
+
+		/// <summary>
+		/// Registers DbWebApi with ASP.NET Core MVC: Newtonsoft.Json (as DbWebApi 1.x used), XML, BSON, JSONP,
+		/// Razor templating, CSV, xlsx, and form/multipart input binding for <see cref="InputParameters"/>.
+		/// Replaces <c>HttpConfiguration.RegisterDbWebApi()</c> from the ASP.NET Web API 2 version.
+		/// </summary>
+		public static IMvcBuilder AddDbWebApi(this IMvcBuilder mvcBuilder, Action<DbWebApiFormatOptions> configure = null)
 		{
-			if (config.Properties.ContainsKey(_RegisteredPropertyKey))
-				throw new InvalidOperationException("Registered DbWebApi Repeatedly");
+			if (mvcBuilder == null)
+				throw new ArgumentNullException(nameof(mvcBuilder));
+
+			var formatOptions = new DbWebApiFormatOptions();
+			configure?.Invoke(formatOptions);
 
 			DbWebApiOptions.DerivedParametersCacheExpireInterval = TimeSpan.FromDays(1);
 
-			config.SupportMediaTypeShortMapping();
-#if WEB_API2
-			if (supportBson)
-			{
-				BsonMediaTypeFormatter bsonFormatter = new BsonMediaTypeFormatter();
-				bsonFormatter.AddMediaTypeMapping("bson", BsonMediaTypeFormatter.DefaultMediaType, null);
-				config.Formatters.Add(bsonFormatter);
-			}
-#endif
-			if (supportCsv)
-				config.AddFormatPlug(new CsvFormatPlug());
-			if (supportXlsx)
-				config.AddFormatPlug(new XlsxFormatPlug());
-			if (supportJsonp)
-				config.Formatters.Add(new JsonpMediaTypeFormatter());
-			if (supportRazor)
-				config.Formatters.Add(new RazorMediaTypeFormatter());
-			if (supportFormUrlEncoded)
-				WebFormUrlEncodedMediaTypeFormatter.ReplaceJQueryMvcFormUrlEncodedFormatter(config.Formatters);
-			if (supportMultipartForm)
-				config.Formatters.Add(new MultipartFormDataMediaTypeFormatter());
+			// Keep DbWebApi 1.x JSON: property names and result-set column names exactly as the database returns them
+			// (ASP.NET Core would otherwise camel-case them). Use ?NamingCase=CamelCase to ask for camel case per request.
+			mvcBuilder.AddNewtonsoftJson(o => o.SerializerSettings.ContractResolver = new DefaultContractResolver());
 
-			config.Properties.TryAdd(_RegisteredPropertyKey, true);
+			if (formatOptions.SupportXml)
+				mvcBuilder.AddXmlDataContractSerializerFormatters();
+
+			MapFormat("json", MediaTypeConstants.ApplicationJson);
+
+			if (formatOptions.SupportXml)
+				MapFormat("xml", MediaTypeConstants.ApplicationXml);
+			if (formatOptions.SupportBson)
+				MapFormat("bson", MediaTypeConstants.ApplicationBson);
+			if (formatOptions.SupportJsonp)
+			{
+				MapFormat("jsonp", MediaTypeConstants.ApplicationJavascript);
+				_JsonpEnabled = true;
+			}
+			if (formatOptions.SupportRazor)
+			{
+				MapFormat("razor", MediaTypeConstants.TextRazor);
+				_RazorMediaTypes.Add(MediaTypeConstants.TextRazor);
+				_RazorMediaTypes.Add(MediaTypeConstants.ApplicationRazor);
+			}
+			if (formatOptions.SupportCsv)
+				AddFormatPlug(new CsvFormatPlug());
+			if (formatOptions.SupportXlsx)
+				AddFormatPlug(new XlsxFormatPlug());
+
+			mvcBuilder.Services.AddOptions<MvcOptions>().Configure<IOptions<MvcNewtonsoftJsonOptions>>((options, jsonOptions) =>
+			{
+				options.RespectBrowserAcceptHeader = true;		// ASP.NET Web API honoured Accept from browsers; MVC ignores it by default.
+
+				foreach (var mapping in _FormatMappings)
+					options.FormatterMappings.SetMediaTypeMappingForFormat(mapping.Key, mapping.Value);
+
+				var serializerSettings = jsonOptions.Value.SerializerSettings;
+
+				if (formatOptions.SupportJsonp)
+					options.OutputFormatters.Add(new JsonpOutputFormatter(serializerSettings, ArrayPool<char>.Shared, options, jsonOptions.Value));
+				if (formatOptions.SupportBson)
+					options.OutputFormatters.Add(new BsonOutputFormatter(serializerSettings));
+				if (formatOptions.SupportRazor)
+					options.OutputFormatters.Add(new RazorOutputFormatter());
+				if (formatOptions.SupportFormUrlEncoded || formatOptions.SupportMultipartForm)
+					options.InputFormatters.Insert(0, new FormInputParametersInputFormatter(formatOptions.SupportFormUrlEncoded, formatOptions.SupportMultipartForm));
+			});
+
+			return mvcBuilder;
 		}
 
-		public static void AddFormatPlug(this HttpConfiguration config, IFormatPlug formatPlug, string queryStringParameterName = null)
+		/// <summary>
+		/// Adds a format that streams results directly from the database (see <see cref="IFormatPlug"/>).
+		/// </summary>
+		public static void AddFormatPlug(IFormatPlug formatPlug)
 		{
 			if (formatPlug == null)
-				throw new ArgumentNullException("formatPlug");
+				throw new ArgumentNullException(nameof(formatPlug));
 
-			if (_FormatPlugs.Count == 0)
-			{
-				//	config.SupportMediaTypeShortMapping(queryStringParameterName);
-
-				_PseudoFormatter = new PseudoMediaTypeFormatter(config.Formatters.JsonFormatter);
-				config.Formatters.Add(_PseudoFormatter);
-			}
-			else
-				if (_FormatPlugs.Contains(formatPlug))
-					return;
+			if (_FormatPlugs.Contains(formatPlug) || _FormatPlugs.Any(p => p.GetType() == formatPlug.GetType()))
+				return;
 
 			_FormatPlugs.Add(formatPlug);
-
-			if (!_PseudoFormatter.SupportedMediaTypes.Contains(formatPlug.DefaultMediaType))
-				_PseudoFormatter.SupportedMediaTypes.Add(formatPlug.DefaultMediaType);
-
-			foreach (var mediaType in formatPlug.SupportedMediaTypes)
-				if (!_PseudoFormatter.SupportedMediaTypes.Contains(mediaType))
-					_PseudoFormatter.SupportedMediaTypes.Add(mediaType);
-
-			_PseudoFormatter.AddMediaTypeMapping(formatPlug.FormatShortName, formatPlug.DefaultMediaType, queryStringParameterName);
+			MapFormat(formatPlug.FormatShortName, formatPlug.DefaultMediaType);
 		}
 
-		//	[Obsolete("This method is deprecated and will be removed from public in the next major release.", false)]
-		private static void SupportMediaTypeShortMapping(this HttpConfiguration config, string queryStringParameterName = null)
+		private static void MapFormat(string format, string mediaType)
 		{
-			if (string.IsNullOrEmpty(queryStringParameterName))
-				queryStringParameterName = DbWebApiOptions.QueryStringContract.MediaTypeParameterName;
-
-			config.Formatters.JsonFormatter.AddMediaTypeMapping("json", JsonMediaTypeFormatter.DefaultMediaType, queryStringParameterName);
-			config.Formatters.XmlFormatter.AddMediaTypeMapping("xml", XmlMediaTypeFormatter.DefaultMediaType, queryStringParameterName);
+			if (!_FormatMappings.ContainsKey(format))
+				_FormatMappings.Add(format, mediaType);
 		}
 
-		private static void AddMediaTypeMapping(this MediaTypeFormatter mediaTypeFormatter, string type, MediaTypeHeaderValue mediaType, string queryStringParameterName)
-		{
-			if (mediaTypeFormatter != null && !mediaTypeFormatter.MediaTypeMappings.Any(m => m.ExistMediaTypeMapping(type)))
-			{
-				if (string.IsNullOrEmpty(queryStringParameterName))
-					queryStringParameterName = DbWebApiOptions.QueryStringContract.MediaTypeParameterName;
-
-				mediaTypeFormatter.AddQueryStringMapping(queryStringParameterName, type, mediaType);
-				mediaTypeFormatter.AddUriPathExtensionMapping(type, mediaType);
-			}
-		}
-
-		private static bool ExistMediaTypeMapping(this MediaTypeMapping mediaTypeMapping, string mediaFormat)
-		{
-			QueryStringMapping qsMapping = mediaTypeMapping as QueryStringMapping;
-
-			if (qsMapping != null && qsMapping.QueryStringParameterValue == mediaFormat)
-				return true;
-
-			UriPathExtensionMapping ueMapping = mediaTypeMapping as UriPathExtensionMapping;
-
-			if (ueMapping != null && ueMapping.UriPathExtension == mediaFormat)
-				return true;
-
-			return false;
-		}
 		#endregion
 	}
 }

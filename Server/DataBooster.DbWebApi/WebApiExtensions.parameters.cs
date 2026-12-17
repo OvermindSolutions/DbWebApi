@@ -1,10 +1,10 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
 using System;
 using System.Linq;
-using System.Net.Http;
+using Microsoft.AspNetCore.Http;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
@@ -14,22 +14,24 @@ namespace DataBooster.DbWebApi
 	{
 		#region QueryString Utilities
 
-		public static IDictionary<string, object> GetQueryStringDictionary(this HttpRequestMessage request)
+		private static readonly object _QueryStringCacheKey = new object();
+
+		public static IDictionary<string, object> GetQueryStringDictionary(this HttpRequest request)
 		{
 			if (request == null)
 				return null;
 
-			IDictionary<string, object> queryStrings;
+			IDictionary<object, object> items = request.HttpContext?.Items;
 
-			if (_QueryStringCache.TryGetValue(request.RequestUri, out queryStrings))
-				return queryStrings;
+			if (items != null && items.TryGetValue(_QueryStringCacheKey, out object cached) && cached is IDictionary<string, object> cachedQueryStrings)
+				return cachedQueryStrings;
 
-			queryStrings = request.GetQueryNameValuePairs().NameValuePairsToDictionary();
+			IDictionary<string, object> queryStrings = request.Query
+				.SelectMany(q => q.Value.Select(v => new KeyValuePair<string, string>(q.Key, v)))
+				.NameValuePairsToDictionary() ?? new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
 
-			if (queryStrings == null)
-				return new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
-
-			_QueryStringCache.TryAdd(request.RequestUri, queryStrings);
+			if (items != null)
+				items[_QueryStringCacheKey] = queryStrings;
 
 			return queryStrings;
 		}
@@ -118,10 +120,10 @@ namespace DataBooster.DbWebApi
 		/// <para>2. Suppose all required input parameters were encapsulated as a JSON string into a special query string named "JsonInput";</para>
 		/// <para>3. Any query string which name matched with stored procedure input parameter' name will be forwarded to database.</para>
 		/// </summary>
-		/// <param name="request">The HTTP request. This is an extension method to HttpRequestMessage, when you use instance method syntax to call this method, omit this parameter.</param>
+		/// <param name="request">The HTTP request. This is an extension method to HttpRequest, when you use instance method syntax to call this method, omit this parameter.</param>
 		/// <param name="parametersFromBody">The parameters read from body.</param>
 		/// <returns>Final input parameters dictionary (name-value pairs) to pass to database call.</returns>
-		public static IDictionary<string, object> GatherInputParameters(this HttpRequestMessage request, IDictionary<string, object> parametersFromBody)
+		public static IDictionary<string, object> GatherInputParameters(this HttpRequest request, IDictionary<string, object> parametersFromBody)
 		{
 			return GatherInputParameters(request, parametersFromBody, DbWebApiOptions.QueryStringContract.JsonInputParameterName);
 		}
@@ -132,17 +134,17 @@ namespace DataBooster.DbWebApi
 		/// <para>2. Suppose all required input parameters were encapsulated as a JSON string into a special query string named "JsonInput";</para>
 		/// <para>3. Any query string which name matched with stored procedure input parameter' name will be forwarded to database.</para>
 		/// </summary>
-		/// <param name="request">The HTTP request. This is an extension method to HttpRequestMessage, when you use instance method syntax to call this method, omit this parameter.</param>
+		/// <param name="request">The HTTP request. This is an extension method to HttpRequest, when you use instance method syntax to call this method, omit this parameter.</param>
 		/// <param name="parametersFromBody">The parameters read from body.</param>
 		/// <param name="jsonInput">The special pre-arranged name in query string. Default as JsonInput.</param>
 		/// <returns>Final input parameters dictionary (name-value pairs) to pass to database call.</returns>
-		public static IDictionary<string, object> GatherInputParameters(this HttpRequestMessage request, IDictionary<string, object> parametersFromBody, string jsonInput)
+		public static IDictionary<string, object> GatherInputParameters(this HttpRequest request, IDictionary<string, object> parametersFromBody, string jsonInput)
 		{
 			IDictionary<string, object> queryStringDictionary = request.GetQueryStringDictionary();
 			string jsonInputString = queryStringDictionary.GetQueryParameterValue(jsonInput);
 
 			if (!string.IsNullOrWhiteSpace(jsonInputString))
-				queryStringDictionary = JsonConvert.DeserializeObject<Dictionary<string, object>>(jsonInputString);
+				queryStringDictionary = new Dictionary<string, object>(JsonConvert.DeserializeObject<Dictionary<string, object>>(jsonInputString), StringComparer.OrdinalIgnoreCase);
 
 			if (parametersFromBody == null)
 				return queryStringDictionary;
@@ -157,7 +159,7 @@ namespace DataBooster.DbWebApi
 			return parametersFromBody;
 		}
 
-		public static void BulkGatherInputParameters<T>(this HttpRequestMessage request, IList<T> bulkParameterSetsFromBody, string jsonInput) where T : IDictionary<string, object>
+		public static void BulkGatherInputParameters<T>(this HttpRequest request, IList<T> bulkParameterSetsFromBody, string jsonInput) where T : IDictionary<string, object>
 		{
 			if (bulkParameterSetsFromBody == null || bulkParameterSetsFromBody.Count == 0)
 				return;
@@ -171,7 +173,7 @@ namespace DataBooster.DbWebApi
 							batch.Add(fromUri);					// As a supplement
 		}
 
-		public static void BulkGatherInputParameters<T>(this HttpRequestMessage request, IList<T> bulkParameterSetsFromBody) where T : IDictionary<string, object>
+		public static void BulkGatherInputParameters<T>(this HttpRequest request, IList<T> bulkParameterSetsFromBody) where T : IDictionary<string, object>
 		{
 			BulkGatherInputParameters(request, bulkParameterSetsFromBody, DbWebApiOptions.QueryStringContract.JsonInputParameterName);
 		}

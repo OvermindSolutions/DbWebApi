@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
@@ -10,7 +10,8 @@ using System.Xml.Schema;
 using System.Xml.Serialization;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
-using System.Net.Http;
+using Microsoft.AspNetCore.Http;
+using DbParallel.DataAccess;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -115,7 +116,7 @@ namespace DataBooster.DbWebApi
 		/// </summary>
 		/// <param name="parametersFromBody">Auto-binded InputParameters from the request body.</param>
 		/// <param name="request">The HTTP request.</param>
-		public static InputParameters SupplementFromQueryString(InputParameters parametersFromBody, HttpRequestMessage request)
+		public static InputParameters SupplementFromQueryString(InputParameters parametersFromBody, HttpRequest request)
 		{
 			if (parametersFromBody == null)
 				return new InputParameters(request.GatherInputParameters(null));
