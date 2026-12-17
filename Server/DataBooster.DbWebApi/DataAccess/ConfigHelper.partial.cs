@@ -113,7 +113,10 @@ namespace DataBooster.DbWebApi.DataAccess
 
 			string providerName = configuration["DataBooster.DbWebApi:ProviderName"];
 			if (!string.IsNullOrWhiteSpace(providerName))
+			{
+				DbParallel.DataAccess.DbProviderRegistration.EnsureRegistered();
 				DbProviderFactory = DbProviderFactories.GetFactory(providerName);
+			}
 
 			string package = configuration["DataBooster.DbWebApi:MainPackage"];
 			if (package != null)

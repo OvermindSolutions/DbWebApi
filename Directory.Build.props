@@ -12,7 +12,7 @@
     <Authors>Abel Cheng and contributors</Authors>
     <PackageProjectUrl>https://github.com/DataBooster/DbWebApi</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
-    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/obj/**;**/bin/**</DefaultItemExcludes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;CS1573;CS1572;CS1574;CS1587;CS1570</NoWarn>
   </PropertyGroup>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Client-side models (StoredProcedureResponse, BindableDynamicObject...) for reading DbWebApi responses,
+       without the database provider dependencies. -->
+  <PropertyGroup>
+    <AssemblyName>StoredProcedureData</AssemblyName>
+    <RootNamespace>DbParallel.DataAccess</RootNamespace>
+    <PackageId>DataBooster.ClientModels.StoredProcedureData</PackageId>
+    <Version>2.0.0</Version>
+    <Description>Client models for DbWebApi stored procedure responses.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Copyright>Copyright 2012-2018 Abel Cheng</Copyright>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ColumnMemberInfo.cs;../DbExtensions.common.cs;../DbExtensions.expression.cs;../PropertyOrField.cs" />
+    <Compile Include="../Dynamic/BindableDynamicObject.cs;../Dynamic/StoredProcedureRequest.cs;../Dynamic/StoredProcedureResponse.cs;../Dynamic/XmlWriterExtensions.cs" />
+    <Compile Include="../Compat/DBConvert.cs;../Compat/NetDataContractSerializer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../NOTICE.txt;../LICENSE-Apache-2.0.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

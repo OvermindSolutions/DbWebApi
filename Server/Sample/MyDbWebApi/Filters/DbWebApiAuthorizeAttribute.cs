@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,7 +28,10 @@ namespace MyDbWebApi
 
 				if (userIdentity == null || !userIdentity.IsAuthenticated || string.IsNullOrEmpty(userIdentity.Name))
 				{
-					context.Result = new ChallengeResult();
+					// Ask the client to sign in when an authentication scheme is configured; otherwise just refuse.
+					var schemes = context.HttpContext.RequestServices.GetService<IAuthenticationSchemeProvider>();
+					bool canChallenge = schemes?.GetDefaultChallengeSchemeAsync().GetAwaiter().GetResult() != null;
+					context.Result = canChallenge ? new ChallengeResult() : new UnauthorizedResult();
 					return;
 				}
 

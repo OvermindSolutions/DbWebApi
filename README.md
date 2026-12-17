@@ -1,5 +1,9 @@
-﻿# DbWebApi
+# DbWebApi
 -- -- -- -- -- -- -- -- -- -- -- -- Extension to ASP.NET Web API (RESTful)
+
+> **DbWebApi 2.0 runs on .NET 10 and ASP.NET Core.** The usage examples below were written for the ASP.NET Web API 2 version (1.x);
+> the URLs, query strings and response formats are the same, but server setup has changed.
+> See [Migrating to .NET 10](docs/MIGRATING-TO-NET10.md) for the new startup code, controller and `appsettings.json`.
 
 ### What is it?
 

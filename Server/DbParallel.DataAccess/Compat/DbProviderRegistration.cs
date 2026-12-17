@@ -9,8 +9,16 @@ using Microsoft.Data.SqlClient;
 
 namespace DbParallel.DataAccess
 {
-	internal static class DbProviderRegistration
+	public static class DbProviderRegistration
 	{
+		/// <summary>
+		/// Makes sure the providers are registered with <see cref="DbProviderFactories"/>. Safe to call more than once.
+		/// </summary>
+		public static void EnsureRegistered()
+		{
+			RegisterProviders();
+		}
+
 #pragma warning disable CA2255 // Intentional: providers must be registered before any DbProviderFactories lookup.
 		[ModuleInitializer]
 #pragma warning restore CA2255

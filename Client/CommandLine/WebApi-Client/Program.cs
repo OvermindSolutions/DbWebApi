@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2017 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2017 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
@@ -12,17 +12,15 @@ namespace DataBooster.DbWebApi.Client.CmdUtility
 	{
 		static int Main(string[] args)
 		{
-			AppConfiguration options = new AppConfiguration();
-
 			try
 			{
-				if (Parser.Default.ParseArguments(args, options))
-				{
-					Console.Write(ExecWebApi(options, Console.In.ReadToEnd()));
-					return 0;
-				}
-				else
-					return 1;
+				return Parser.Default.ParseArguments<AppConfiguration>(args).MapResult(
+					options =>
+					{
+						Console.Write(ExecWebApi(options, Console.In.ReadToEnd()));
+						return 0;
+					},
+					errors => 1);
 			}
 			catch (Exception e)
 			{
