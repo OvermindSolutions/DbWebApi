@@ -1,0 +1,18 @@
+<Project>
+  <!-- Dependencies shared by the SQL Server and Oracle builds of DataBooster.DbWebApi. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Newtonsoft.Json.Bson" Version="1.0.3" />
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="CsvHelper" Version="33.1.0" />
+    <PackageReference Include="RazorEngineCore" Version="2026.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DerivedParametersCache/SqlScripts/**" Pack="true" PackagePath="content/SqlScripts" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DataBooster.DbWebApi.Tests" />
+  </ItemGroup>
+</Project>

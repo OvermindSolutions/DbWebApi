@@ -15,7 +15,7 @@ namespace DataBooster.DbWebApi
 		private bool _CamelCase;
 
 		public DeunderscorePropertyNamesContractResolver(bool camelCase = false)
-			: base(true)
+			: base()
 		{
 			_CamelCase = camelCase;
 		}

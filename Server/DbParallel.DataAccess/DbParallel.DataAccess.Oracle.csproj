@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DbParallel.DataAccess</AssemblyName>
+    <RootNamespace>DbParallel.DataAccess</RootNamespace>
+    <DefineConstants>$(DefineConstants);ORACLE;ODP_NET_MANAGED</DefineConstants>
+    <PackageId>DataBooster.Oracle.Core</PackageId>
+    <Version>2.0.0</Version>
+    <Description>DataBooster DataAccess for Oracle (ODP.NET Core managed driver), ported to modern .NET.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Copyright>Copyright 2012-2018 Abel Cheng</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <!-- Lift the transitive Microsoft.Bcl.Cryptography past GHSA-jhxf-6qff-p2jg. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.16" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.401" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="NOTICE.txt;LICENSE-Apache-2.0.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

@@ -1,31 +1,45 @@
-﻿using System.Web.Http;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.Extensions.DependencyInjection;
 using DataBooster.DbWebApi;
-using MyDbWebApi.Controllers;
 
 namespace MyDbWebApi
 {
-	public class DbWebApiAuthorizeAttribute : AuthorizeAttribute
+	/// <summary>
+	/// Requires a signed-in user, then asks the registered <see cref="IDbWebApiAuthorization"/> whether that user may call the stored procedure.
+	/// </summary>
+	public class DbWebApiAuthorizeAttribute : TypeFilterAttribute
 	{
-		private static IDbWebApiAuthorization _DbWebApiAuthorization;
+		public DbWebApiAuthorizeAttribute() : base(typeof(DbWebApiAuthorizeFilter)) { }
 
-		public static void RegisterWebApiAuthorization<T>() where T : IDbWebApiAuthorization, new()
+		private sealed class DbWebApiAuthorizeFilter : IAuthorizationFilter
 		{
-			_DbWebApiAuthorization = new T();
-		}
+			private readonly IDbWebApiAuthorization _Authorization;
 
-		/// <param name="actionContext">The context.</param>
-		/// <returns>true if the control is authorized; otherwise, false.</returns>
-		protected override bool IsAuthorized(System.Web.Http.Controllers.HttpActionContext actionContext)
-		{
-			var userIdentity = (actionContext.ControllerContext.Controller as DbWebApiController).User.Identity;
+			public DbWebApiAuthorizeFilter(IDbWebApiAuthorization authorization)
+			{
+				_Authorization = authorization;
+			}
 
-			if (userIdentity == null || userIdentity.IsAuthenticated == false || string.IsNullOrEmpty(userIdentity.Name))
-				return false;
+			public void OnAuthorization(AuthorizationFilterContext context)
+			{
+				var userIdentity = context.HttpContext.User?.Identity;
 
-			string user = userIdentity.Name;
-			string sp = actionContext.ControllerContext.RouteData.Values["sp"] as string;
+				if (userIdentity == null || !userIdentity.IsAuthenticated || string.IsNullOrEmpty(userIdentity.Name))
+				{
+					// Ask the client to sign in when an authentication scheme is configured; otherwise just refuse.
+					var schemes = context.HttpContext.RequestServices.GetService<IAuthenticationSchemeProvider>();
+					bool canChallenge = schemes?.GetDefaultChallengeSchemeAsync().GetAwaiter().GetResult() != null;
+					context.Result = canChallenge ? new ChallengeResult() : new UnauthorizedResult();
+					return;
+				}
 
-			return _DbWebApiAuthorization.IsAuthorized(user, sp);
+				string sp = context.RouteData.Values["sp"] as string;
+
+				if (!_Authorization.IsAuthorized(userIdentity.Name, sp))
+					context.Result = new ForbidResult();
+			}
 		}
 	}
 }

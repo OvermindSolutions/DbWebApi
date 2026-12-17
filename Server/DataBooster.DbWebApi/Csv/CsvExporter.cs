@@ -1,7 +1,8 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
+using System;
 using System.IO;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,7 +19,8 @@ namespace DataBooster.DbWebApi.Csv
 
 		public CsvExporter(TextWriter writer)
 		{
-			_CsvWriter = new CsvWriter(writer, DbWebApiOptions.CsvConfiguration);
+			_CsvWriter = new CsvWriter(writer, DbWebApiOptions.CsvConfiguration, leaveOpen: true);
+			_CsvWriter.Context.TypeConverterCache.AddConverter<DateTime>(DbWebApiOptions.CsvDateTimeConverter);
 		}
 
 		public void WriteHeader(IEnumerable<string> headerColumns)
@@ -46,6 +48,11 @@ namespace DataBooster.DbWebApi.Csv
 
 				_CsvWriter.NextRecord();
 			}
+		}
+
+		public void Flush()
+		{
+			_CsvWriter.Flush();
 		}
 	}
 }

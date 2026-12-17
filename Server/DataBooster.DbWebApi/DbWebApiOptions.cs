@@ -1,11 +1,11 @@
-﻿// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
+// Copyright (c) 2015 Abel Cheng <abelcys@gmail.com> and other contributors.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 // Repository:	https://github.com/DataBooster/DbWebApi
 
 using System;
 using DbParallel.DataAccess;
 using CsvHelper.Configuration;
-using CsvHelper.TypeConversion;
+using System.Globalization;
 using DataBooster.DbWebApi.Csv;
 
 namespace DataBooster.DbWebApi
@@ -189,60 +189,38 @@ namespace DataBooster.DbWebApi
 			set { _DefaultPropertyNamingConvention = value; }
 		}
 
-#if WEB_API2	// .NETFramework 4.5 (After CsvHelper 2.16.3) - https://joshclose.github.io/CsvHelper/change-log
-		private static readonly Configuration _CsvConfiguration;
-		public static Configuration CsvConfiguration
-#else			// .NETFramework 4.0 (Until CsvHelper 2.16.3)
-		private static readonly CsvConfiguration _CsvConfiguration;
+		private static readonly CsvConfiguration _CsvConfiguration = new CsvConfiguration(CultureInfo.InvariantCulture);
+		/// <summary>
+		/// CsvHelper settings used for text/csv responses (delimiter, quoting, culture...).
+		/// </summary>
 		public static CsvConfiguration CsvConfiguration
-#endif
 		{
 			get { return _CsvConfiguration; }
 		}
 
-		private static readonly CsvDateTimeConverter _CsvDateTimeConverter;
+		private static readonly CsvDateTimeConverter _CsvDateTimeConverter = new CsvDateTimeConverter();
+		/// <summary>
+		/// Formats DateTime values in CSV output (date-only, to the second, or to the millisecond).
+		/// </summary>
 		public static CsvDateTimeConverter CsvDateTimeConverter
 		{
 			get { return _CsvDateTimeConverter; }
 		}
 
-		static DbWebApiOptions()
-		{
-#if WEB_API2	// .NETFramework 4.5 (After CsvHelper 2.16.3) - https://joshclose.github.io/CsvHelper/change-log
-			_CsvConfiguration = new Configuration();
-#else			// .NETFramework 4.0 (Until CsvHelper 2.16.3)
-			_CsvConfiguration = new CsvConfiguration();
-#endif
+		/// <summary>
+		/// Whether <see cref="DbWebApiHttpErrorAttribute"/> writes exception details into error responses. Defaults to LocalOnly.
+		/// </summary>
+		public static IncludeErrorDetailPolicy IncludeErrorDetailPolicy { get; set; } = IncludeErrorDetailPolicy.LocalOnly;
 
-			#region	SetCsvDateTimeConverter();
-			Type dt = typeof(DateTime);
-#if WEB_API2	// .NETFramework 4.5 (After CsvHelper 2.16.3) - https://joshclose.github.io/CsvHelper/change-log
-			Type cvt = _CsvConfiguration.TypeConverterCache.GetConverter(dt).GetType();
-#else			// .NETFramework 4.0 (Until CsvHelper 2.16.3)
-			Type cvt = TypeConverterFactory.GetConverter(dt).GetType();
-#endif
-
-			if (cvt == typeof(DateTimeConverter) || cvt == typeof(DefaultTypeConverter))
-			{
-				_CsvDateTimeConverter = new CsvDateTimeConverter();
-#if WEB_API2	// .NETFramework 4.5 (After CsvHelper 2.16.3) - https://joshclose.github.io/CsvHelper/change-log
-				_CsvConfiguration.TypeConverterCache.AddConverter(dt, _CsvDateTimeConverter);
-#else			// .NETFramework 4.0 (Until CsvHelper 2.16.3)
-				TypeConverterFactory.AddConverter(dt, _CsvDateTimeConverter);
-#endif
-			}
-			#endregion
-		}
-
-		private static RazorEngine.Encoding _DefaultRazorEncoding = RazorEngine.Encoding.Raw;
-		public static RazorEngine.Encoding DefaultRazorEncoding
+		private static Razor.RazorEncoding _DefaultRazorEncoding = Razor.RazorEncoding.Raw;
+		public static Razor.RazorEncoding DefaultRazorEncoding
 		{
 			get { return _DefaultRazorEncoding; }
 			set { _DefaultRazorEncoding = value; }
 		}
 
-		private static RazorEngine.Language _DefaultRazorLanguage = RazorEngine.Language.CSharp;
-		public static RazorEngine.Language DefaultRazorLanguage
+		private static Razor.RazorLanguage _DefaultRazorLanguage = Razor.RazorLanguage.CSharp;
+		public static Razor.RazorLanguage DefaultRazorLanguage
 		{
 			get { return _DefaultRazorLanguage; }
 			set { _DefaultRazorLanguage = value; }

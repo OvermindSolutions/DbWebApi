@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/Client/" />
+  <Folder Name="/Client/CommandLine/">
+    <Project Path="Client/CommandLine/WebApi-Client/WebApi-Client.csproj" />
+  </Folder>
+  <Folder Name="/Client/Net/">
+    <Project Path="Client/Net/DataBooster.DbWebApi.Client/DataBooster.DbWebApi.Client.csproj" />
+  </Folder>
+  <Folder Name="/Server/">
+    <Project Path="Server/DataBooster.DbWebApi/DataBooster.DbWebApi.csproj" />
+  </Folder>
+  <Folder Name="/Server/DataBooster.DbWebApi/">
+    <Project Path="Server/DataBooster.DbWebApi/DataBooster.DbWebApi.Oracle.csproj" />
+  </Folder>
+  <Folder Name="/Server/DbParallel.DataAccess/">
+    <Project Path="Server/DbParallel.DataAccess/DbParallel.DataAccess.Oracle.csproj" />
+    <Project Path="Server/DbParallel.DataAccess/DbParallel.DataAccess.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/Server/DbParallel.DataAccess/ClientModels/">
+    <Project Path="Server/DbParallel.DataAccess/ClientModels/StoredProcedureData.csproj" />
+  </Folder>
+  <Folder Name="/Server/Sample/">
+    <Project Path="Server/Sample/MyDbWebApi/MyDbWebApi.csproj" />
+  </Folder>
+  <Folder Name="/Server/Tests/">
+    <Project Path="Server/Tests/DataBooster.DbWebApi.Tests/DataBooster.DbWebApi.Tests.csproj" />
+  </Folder>
+</Solution>

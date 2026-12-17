@@ -1,24 +1,19 @@
-﻿using System.Web.Http;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using DataBooster.DbWebApi;
 
 namespace MyDbWebApi.Controllers
 {
-	public class MiscController : ApiController
+	[Route("api/[controller]/[action]")]
+	public class MiscController : ControllerBase
 	{
 		[Authorize]
 		[AcceptVerbs("GET", "POST")]
 		public string WhoAmI()
 		{
-			if (User != null)
-				if (User.Identity != null)
-				{
-					string userName = User.Identity.Name;
+			string userName = User?.Identity?.Name;
 
-					if (!string.IsNullOrEmpty(userName))
-						return userName;
-				}
-
-			return "?";
+			return string.IsNullOrEmpty(userName) ? "?" : userName;
 		}
 
 		[AcceptVerbs("GET", "POST")]
