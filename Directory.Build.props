@@ -1,0 +1,19 @@
+<Project>
+  <!-- Shared settings for every SDK-style project in this repository. -->
+  <PropertyGroup>
+    <!-- .NET 10 (LTS). To move to .NET 11, change this one value. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- Several projects share one folder (SqlServer / Oracle flavours), so keep their intermediate files apart. -->
+    <BaseIntermediateOutputPath>$(MSBuildProjectDirectory)\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildProjectDirectory)\bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <Authors>Abel Cheng and contributors</Authors>
+    <PackageProjectUrl>https://github.com/DataBooster/DbWebApi</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS1572;CS1574;CS1587;CS1570</NoWarn>
+  </PropertyGroup>
+</Project>

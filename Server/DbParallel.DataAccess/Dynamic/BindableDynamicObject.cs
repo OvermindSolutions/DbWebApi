@@ -421,7 +421,6 @@ namespace DbParallel.DataAccess
 
 		#region ISerializable Members
 
-		[SecurityPermission(SecurityAction.Demand, Flags = SecurityPermissionFlag.SerializationFormatter)]
 		public BindableDynamicObject(SerializationInfo info, StreamingContext context)
 			: this()
 		{
@@ -429,7 +428,6 @@ namespace DbParallel.DataAccess
 				_data.Add(entry.Name, (entry.Value == null) ? DBNull.Value : entry.Value);
 		}
 
-		[SecurityPermission(SecurityAction.Demand, SerializationFormatter = true)]
 		public virtual void GetObjectData(SerializationInfo info, StreamingContext context)
 		{
 			foreach (var dynProperty in _data)

@@ -5,7 +5,7 @@ using System.Data.Common;
 using System.Collections;
 using System.ComponentModel;
 using System.Collections.Generic;
-using Microsoft.SqlServer.Server;
+using Microsoft.Data.SqlClient.Server;
 
 namespace DbParallel.DataAccess
 {

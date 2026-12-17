@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DbParallel.DataAccess</AssemblyName>
+    <RootNamespace>DbParallel.DataAccess</RootNamespace>
+    <DefineConstants>$(DefineConstants);SQL_SERVER</DefineConstants>
+    <PackageId>DataBooster.SqlServer.Core</PackageId>
+    <Version>2.0.0</Version>
+    <Description>DataBooster DataAccess for SQL Server, ported to modern .NET. Light encapsulation over ADO.NET for stored-procedure-based development.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Copyright>Copyright 2012-2018 Abel Cheng</Copyright>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <!-- Lift the transitive Microsoft.Bcl.Cryptography past GHSA-jhxf-6qff-p2jg. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="NOTICE.txt;LICENSE-Apache-2.0.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

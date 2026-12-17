@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data.Linq;
 using System.Reflection;
 
 namespace DbParallel.DataAccess
