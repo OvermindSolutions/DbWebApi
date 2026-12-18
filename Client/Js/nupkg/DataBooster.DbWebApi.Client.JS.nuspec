@@ -2,22 +2,24 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
 	<metadata>
 		<id>DataBooster.DbWebApi.Client.JS</id>
-		<version>1.0.9-alpha</version>
+		<version>2.0.0</version>
 		<title>DbWebApi Client JavaScript Library</title>
 		<authors>Abel Cheng</authors>
 		<owners>https://github.com/DataBooster/DbWebApi</owners>
 		<licenseUrl>https://github.com/DataBooster/DbWebApi/blob/master/LICENSE</licenseUrl>
 		<projectUrl>https://github.com/DataBooster/DbWebApi</projectUrl>
 		<requireLicenseAcceptance>false</requireLicenseAcceptance>
-		<description>DbWebApi Client JavaScript (jQuery) Library. https://github.com/DataBooster/DbWebApi </description>
+		<description>DbWebApi Client JavaScript Library: $.postDb and $.getDb for jQuery 3 and 4, on a fetch-based core that is also exposed as window.DbWebApi. https://github.com/OvermindSolutions/DbWebApi </description>
 		<releaseNotes>https://github.com/DataBooster/DbWebApi/wiki</releaseNotes>
-		<copyright>Copyright 2015 Abel Cheng</copyright>
-		<tags>DbWebApi JavaScript Client jQuery JSONP</tags>
+		<copyright>Copyright 2015 Abel Cheng; 2026 DbWebApi contributors</copyright>
+		<tags>DbWebApi JavaScript Client jQuery fetch</tags>
 		<dependencies>
-			<dependency id="jQuery"/>
+			<dependency id="jQuery" version="3.0.0" />
 		</dependencies>
 	</metadata>
 	<files>
-		<file src="..\src\dbwebapi-client.js" target="content\Scripts\dbwebapi-client-1.0.9-alpha.js" />
+		<!-- Built by "npm run build" in Client\web (Pack-Client.JS.bat runs it). -->
+		<file src="..\..\web\packages\jquery\dist\dbwebapi-client.js" target="content\Scripts\dbwebapi-client-2.0.0.js" />
+		<file src="..\..\web\packages\jquery\dist\dbwebapi-client.min.js" target="content\Scripts\dbwebapi-client-2.0.0.min.js" />
 	</files>
 </package>

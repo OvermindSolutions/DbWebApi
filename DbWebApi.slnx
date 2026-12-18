@@ -24,5 +24,6 @@
   </Folder>
   <Folder Name="/Server/Tests/">
     <Project Path="Server/Tests/DataBooster.DbWebApi.Tests/DataBooster.DbWebApi.Tests.csproj" />
+    <Project Path="Server/Tests/DbWebApi.E2EHost/DbWebApi.E2EHost.csproj" />
   </Folder>
 </Solution>

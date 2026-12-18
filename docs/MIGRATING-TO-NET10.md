@@ -77,3 +77,5 @@ public IActionResult DynExecute(string sp, [FromBody(EmptyBodyBehavior = EmptyBo
 - **Query strings** are cached per request; `WebApiExtensions.QueryStringCacheLifetime` is obsolete and ignored.
 - **CSV** still streams rows as they are read. CsvHelper is pinned to 33.x, the last version with the configuration API DbWebApi exposes (`DbWebApiOptions.CsvConfiguration`).
 - **Packaging**: `dotnet pack` replaces the NuGet.exe batch files. The command-line client is a .NET tool (`webapi-client`).
+- **CORS**: the sample exposes `Content-Disposition` to cross-origin pages so JavaScript can read download file names.
+- **JavaScript clients**: rebuilt for 2.0; see [Client/web](../Client/web/README.md).

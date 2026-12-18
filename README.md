@@ -962,6 +962,8 @@ For more general purpose, ExecAsStream _(or ExecAsStreamAsync)_, ExecAsJson _(or
 By default, the DbWebApiClient uses Windows authentication for the convenience of intranet usage scenarios. Please see its constructor overrides for other options.
 
 #### JavaScript Client  
+> **Version 2:** the JavaScript clients were rebuilt as a `fetch`-based TypeScript core with an Angular 22 package and a jQuery shim that keeps `$.postDb` / `$.getDb` working on jQuery 3 and 4. See [Client/web](Client/web/README.md) for usage and upgrade notes; the examples below are from 1.x.
+
 You can use jQuery.ajax easily to call the Web API, or you can use [DbWebApi Client JavaScript Library](https://www.nuget.org/packages/DataBooster.DbWebApi.Client.JS) to reduce repetitive coding.  
     Sample:
 ``` JavaScript
@@ -1088,6 +1090,8 @@ Using the built-in [$http service](https://docs.angularjs.org/api/ng/service/$ht
 ```
 
 #### Angular 6+ Client
+> **Version 2:** the Angular package is now [`dbwebapi-client-angular`](Client/web/packages/angular/README.md) for Angular 22, with `provideDbWebApi()`, an injectable client and signal-based `dbResource()`. The example below is from 1.x.
+
 If your project is Angular 6.0 or higher, the npm package [**dbwebapi-client**](https://www.npmjs.com/package/dbwebapi-client) can be used to simplify your http client coding.
 ```
 > npm i dbwebapi-client

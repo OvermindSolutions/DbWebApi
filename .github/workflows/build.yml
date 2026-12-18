@@ -30,3 +30,32 @@ jobs:
       - run: dotnet build DbWebApi.slnx -c Release
       - run: dotnet test --solution DbWebApi.slnx -c Release --no-build
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Client/web/package-lock.json
+      - name: JavaScript clients against the server
+        working-directory: Client/web
+        run: |
+          npm ci
+          dotnet run --project ../../Server/Tests/DbWebApi.E2EHost -c Release --no-build -- 5089 > e2e-host.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:5089/DbWebApiTest.dbo.add_numbers?a=1\&b=1 && break; sleep 1; done
+          DBWEBAPI_E2E_URL=http://localhost:5089/ npm run test:e2e || { cat e2e-host.log; exit 1; }
+
+  javascript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Client/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Client/web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
